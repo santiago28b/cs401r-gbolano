@@ -84,10 +84,10 @@ FEATURE_COLUMNS = [
 # asks you to choose the test and threshold for each feature you monitor and
 # justify the choice -- edit this to match your plan.
 DRIFT_PLAN = {
+    "purchase_frequency_180d":  ("psi", 0.2),
     "days_since_last_purchase": ("psi", 0.2),
     "purchase_frequency_30d":   ("psi", 0.2),
-    "avg_order_value":          ("psi", 0.2),
-    "category_diversity_score": ("ks", 0.05),
+    "avg_order_value":          ("ks", 0.05),
     "total_spend_90d":          ("ks", 0.05),
 }
 
