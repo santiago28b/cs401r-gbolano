@@ -97,6 +97,7 @@ OUT = "/opt/ml/processing/output"
 
 
 def drift_direction(method: str, value: float, threshold: float) -> bool:
+
     """Return True if this value means DRIFT, respecting each test's semantics.
 
     TODO (Lab 6 Task 1): implement this function.
@@ -113,9 +114,11 @@ def drift_direction(method: str, value: float, threshold: float) -> bool:
     run_evidently_job.py refuses to launch while this function still raises
     NotImplementedError.
     """
-    raise NotImplementedError(
-        "drift_direction() is not implemented -- see the TODO in "
-        "monitoring/evidently_drift.py")
+    if method == "psi":
+        return value > threshold
+    if method == "ks":
+        return value < threshold
+    raise ValueError(f"drift_direction: no rule for test '{method}'")
 
 
 def load_baseline(path: str) -> pd.DataFrame:
