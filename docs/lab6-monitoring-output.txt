@@ -91,3 +91,8 @@ northstar-retraining-window	RetrainingInProgress	1.0	OK
 
 ===== 11. Dashboard (2026-11-28T00:31:43Z) =====
 NorthStar-AI-Platform	2026-11-27T17:22:52-07:00
+
+===== 12. After teardown: live API (2026-11-28T00:33:58Z) =====
+endpoints: 0
+running processing jobs: 0
+northstar alarms: 0
