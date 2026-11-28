@@ -104,13 +104,13 @@ resource "aws_cloudwatch_metric_alarm" "drift" {
 # production "vs 7-day average" rule goes in ALERTS.md (TA, Discord Nov 24).
 resource "aws_cloudwatch_metric_alarm" "alarm_volume_drop" {
   alarm_name          = "northstar-churn-alert-volume-drop"
-  alarm_description   = "P2: ChurnAlertVolume below 70 percent of normal (placeholder; production rule is vs 7-day avg, see ALERTS.md)"
+  alarm_description   = "P2: ChurnAlertVolume below 195 (70 percent of the 278 observed at launch); production rule is vs 7-day avg, see ALERTS.md"
   namespace           = "NorthStar/ChurnModel"
   metric_name         = "ChurnAlertVolume"
   statistic           = "Maximum"
   period              = 3600
   evaluation_periods  = 1
-  threshold           = 100
+  threshold           = 195
   comparison_operator = "LessThanThreshold"
   treat_missing_data  = "notBreaching"
   dimensions          = { EndpointName = var.endpoint_name }

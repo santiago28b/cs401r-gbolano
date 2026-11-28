@@ -1,0 +1,41 @@
+{
+  "baseline_records": 9999,
+  "captured_records": 722,
+  "features_evaluated": 5,
+  "underpowered_window": false,
+  "drift_detected": false,
+  "violation_count": 0,
+  "violations": [],
+  "per_feature": {
+    "purchase_frequency_180d": {
+      "method": "psi",
+      "threshold": 0.2,
+      "value": 0.012609904899778396,
+      "drifted": false
+    },
+    "days_since_last_purchase": {
+      "method": "psi",
+      "threshold": 0.2,
+      "value": 0.015270676036507998,
+      "drifted": false
+    },
+    "purchase_frequency_30d": {
+      "method": "psi",
+      "threshold": 0.2,
+      "value": 0.010029410795214525,
+      "drifted": false
+    },
+    "avg_order_value": {
+      "method": "ks",
+      "threshold": 0.05,
+      "value": 0.1703765289626781,
+      "drifted": false
+    },
+    "total_spend_90d": {
+      "method": "ks",
+      "threshold": 0.05,
+      "value": 0.8614519982535556,
+      "drifted": false
+    }
+  }
+}
