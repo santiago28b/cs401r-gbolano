@@ -1,0 +1,78 @@
+==> Lab 2 teardown
+    Account : 031310758774
+    Region  : us-east-1
+    Bucket  : northstar-dev-data-031310758774
+
+{
+    "BucketArn": "arn:aws:s3:::northstar-dev-data-031310758774",
+    "BucketRegion": "us-east-1",
+    "AccessPointAlias": false
+}
+[1/7] Emptying northstar-dev-data-031310758774 (all versions and delete markers)
+      removed 117 Versions
+      removed 6 DeleteMarkers
+[2/7] Removing Feature Store Glue catalog database
+      deleted sagemaker_featurestore
+[2b/7] Removing orphaned Glue network interfaces
+[3/7] terraform destroy
+[0m[1mmodule.vpc.aws_security_group.this: Destruction complete after 1s[0m
+[0m[1mmodule.vpc.aws_vpc.this: Destroying... [id=vpc-020c2fd0598f951b3][0m[0m
+[0m[1mmodule.vpc.aws_vpc.this: Destruction complete after 1s[0m
+[0m[1m[32m
+Destroy complete! Resources: 37 destroyed.[0m
+[4/7] Removing orphaned SageMaker Studio EFS filesystems
+[5/7] Removing orphaned ENIs and SageMaker NFS security groups
+[6/7] Removing orphaned SageMaker lineage contexts and artifacts
+      unlinked northstar-churn-prod-1795820508-1-aws-endpoint -> northstar-churn-prod-1795820508-aws-endpoint
+      unlinked northstar-dev-customer-features-1795815657 -> northstar-dev-customer-features-1795815657-feature-group-pipeline
+      unlinked northstar-dev-customer-features-1795815657 -> northstar-dev-customer-features-1795815657-feature-group-pipeline-version
+      unlinked 79fdd5cd25a78894db6ee72653f59d57 -> northstar-churn-models-1792083355-aws-model-package-group
+      unlinked e7df7c91799a0d27ec1a9d8dbe76306e -> northstar-churn-models-1792083355-aws-model-package-group
+      unlinked nsc-evidently-1795824631-aws-processing-job -> c314418421268ad633a3f13887db9f48
+      unlinked northstar-churn-models-13-Approved-1795820401-aws-model-package -> 79fdd5cd25a78894db6ee72653f59d57
+      unlinked aae46417bdac6b8ec877f0e7eebcc078 -> 79fdd5cd25a78894db6ee72653f59d57
+      unlinked 34613965d4898b4636208b283770c92d -> 79fdd5cd25a78894db6ee72653f59d57
+      unlinked northstar-churn-models-13-1795820250-aws-model-package -> 79fdd5cd25a78894db6ee72653f59d57
+      unlinked northstar-churn-models-13-PendingManualApproval-1795820250-aws-model-package -> 79fdd5cd25a78894db6ee72653f59d57
+      unlinked pipelines-f2a6r5x2j3ui-TrainChurnModel-3VKHol9vP4-aws-training-job -> aae46417bdac6b8ec877f0e7eebcc078
+      unlinked northstar-churn-models-12-Rejected-1795817518-aws-model-package -> e7df7c91799a0d27ec1a9d8dbe76306e
+      unlinked 457cd32f318120321c6a206915d9827e -> e7df7c91799a0d27ec1a9d8dbe76306e
+      unlinked 34613965d4898b4636208b283770c92d -> e7df7c91799a0d27ec1a9d8dbe76306e
+      unlinked northstar-churn-models-12-1795817507-aws-model-package -> e7df7c91799a0d27ec1a9d8dbe76306e
+      unlinked northstar-churn-models-12-PendingManualApproval-1795817507-aws-model-package -> e7df7c91799a0d27ec1a9d8dbe76306e
+      unlinked pipelines-fsy6ilezylly-TrainChurnModel-9ZVnWxMA8T-aws-training-job -> 457cd32f318120321c6a206915d9827e
+      unlinked northstar-dev-customer-features-1795815657 -> 798a5e41ef60b15507c682bb16929816
+      unlinked northstar-churn-prod-1795820508-1-Model-Replaced-aws-endpoint -> 75f8d613aff52476ac609d3cb32f2ccc
+      unlinked northstar-churn-models-11-Rejected-1795818143-aws-model-package -> 75f8d613aff52476ac609d3cb32f2ccc
+      unlinked northstar-churn-prod-1795820508-1-Model-Replaced-aws-endpoint -> 59ca3a6f5879dd4d4ec2e96086cee83e
+      unlinked northstar-churn-models-10-Rejected-1795818142-aws-model-package -> 59ca3a6f5879dd4d4ec2e96086cee83e
+      deleted artifact c314418421268ad633a3f13887db9f48
+      deleted artifact aae46417bdac6b8ec877f0e7eebcc078
+      deleted artifact 34613965d4898b4636208b283770c92d
+      deleted artifact e7df7c91799a0d27ec1a9d8dbe76306e
+      deleted artifact 457cd32f318120321c6a206915d9827e
+      deleted artifact 798a5e41ef60b15507c682bb16929816
+      deleted context northstar-churn-prod-1795820508-aws-endpoint
+      deleted context northstar-dev-customer-features-1795815657-feature-group-pipeline
+      deleted context northstar-dev-customer-features-1795815657
+      deleted context northstar-dev-customer-features-1795815657-feature-group-pipeline-version
+      deleted context northstar-churn-models-1792083355-aws-model-package-group
+      deleted log group /aws-glue/crawlers
+      deleted log group /aws-glue/jobs/error
+      deleted log group /aws-glue/jobs/logs-v2
+      deleted log group /aws-glue/jobs/output
+[7/7] Verifying teardown
+      NAT gateways           OK
+      Elastic IPs            OK
+      SageMaker domains      OK
+      Feature groups         OK
+      EFS filesystems        OK
+      Glue jobs              OK
+      NorthStar VPCs         OK
+      Lineage contexts       OK
+      Lineage artifacts      STILL PRESENT: 10
+      Glue databases         OK
+
+==> WARNING: teardown NOT verified. Fix anything marked STILL PRESENT or
+    CHECK FAILED and re-run. Resources may still be billing.
+NOTE: the 10 lineage artifacts are SageMaker metadata records for the kept Model Registry packages (v10-v13), their training jobs and the sagemaker-xgboost image. Lineage is not billed. Every billable resource above is OK; nothing remains billing.
