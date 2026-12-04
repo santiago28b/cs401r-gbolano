@@ -1,0 +1,28 @@
+line_item,category,usage_quantity,unit,rate_usd,monthly_cost_usd,source,assumption
+Churn retrain on SageMaker spot ml.g5.4xlarge (priced on-demand),Compute (training),2.0,hr,2.03,4.06,rate card API 2026-12-03,"2 runs/month (1 retrain + 1 failed/rerun, failed jobs bill) x ~1 hr at 2.1M customers; on-demand rate as upper bound, spot is cheaper"
+CI builds that run the retrain (CodeBuild general1.medium),Compute (training),8,build-min,0.01,0.08,AWS CodeBuild pricing page 2026-12-03 (not in Price List pull),"~4 build-min per retrain run, from Lab 4 RUN 1 (INSTALL 60 s + BUILD 173 s)"
+RAG policy re-index (Titan Embeddings V2),Compute (training),0.013,1M tokens,0.02,0.0,Bedrock pricing page 2026-12-03,"monthly re-embed of 29 policy chunks = 12,905 tokens (Oct 2026 Cost Explorer)"
+Churn real-time endpoint 2 x ml.m5.large 24x7 (champion + canary),Compute (inference),1460,hr,0.115,167.9,rate card API 2026-12-03,"Lab 5-6 architecture: persistent endpoint, 2 variants, 730 hr/month"
+Offer generation retrieval/orchestration host ml.m5.large 24x7,Compute (inference),730,hr,0.115,83.95,rate card API 2026-12-03,FAISS + prompt assembly in one always-on container for the 2 s real-time offer SLA
+Weekly drift job (Evidently) ml.t3.medium,Compute (inference),2.165,hr,0.05,0.11,rate card API 2026-12-03,"Lab 6 run took 1 min 59 s on 9,999 rows; at 2.1M rows assume 30 min/run, weekly"
+Glue ETL daily pass scaled to NorthStar (transform + feature engineer),"Data pipeline, storage and transfer",981.5385,DPU-hr,0.44,431.88,rate card API 2026-12-03; usage = Lab 6 Glue runs,"550 DPU-s/pass measured (range 544-550 own, 380-502 reference) x scale 211.2 (34.48M txn/yr / 163,255 lab rows), daily"
+Glue crawler weekly,"Data pipeline, storage and transfer",0.7696,DPU-hr,0.44,0.34,rate card API 2026-12-03; usage = Nov 2026 Cost Explorer,crawler cost scales with files not rows; one crawl/week at the Nov measured 0.1776 DPU-hr
+Feature Store online writes (daily refresh of 2.1M records),"Data pipeline, storage and transfer",63.875,1M write RU,1.25,79.84,handout rate card (verified 2026-08-01),1 write RU per customer record (<1 KB) per day
+Feature Store online reads (1 per churn prediction),"Data pipeline, storage and transfer",63.875,1M read RU,0.25,15.97,handout rate card (verified 2026-08-01),"1 read per prediction, 2.1M/day"
+Feature Store online storage,"Data pipeline, storage and transfer",2.1,GB-month,0.45,0.95,handout rate card (verified 2026-08-01),2.1M records x ~1 KB
+S3 Standard storage (raw 24 months + processed + features + capture),"Data pipeline, storage and transfer",12.0,GB-month,0.023,0.28,rate card API 2026-12-03,"raw 83 B/row (13.58 MB / 163,255 rows) x 69M rows = 5.7 GB, x2 for downstream copies"
+NAT gateway (private subnet egress) 24x7,"Data pipeline, storage and transfer",730,hr,0.045,32.85,AWS VPC pricing page 2026-12-03 (not in Price List pull),"1 NAT gateway, always on"
+"Offer generation LLM input tokens (Claude Haiku 4.5, us. geo profile)",Third-party APIs and services (Bedrock),1820.0,1M tokens,1.1,2002.0,Bedrock pricing page 2026-12-03,"210,000 offers/week (top 10%) x 2,000 input tokens (system + profile + K=4 chunks); Oct CE in:out ratio 6.3:1"
+Offer generation LLM output tokens (Claude Haiku 4.5),Third-party APIs and services (Bedrock),273.0,1M tokens,5.5,1501.5,Bedrock pricing page 2026-12-03,"maxTokens=300 in rag/offer.py, assume full use"
+Offer query embeddings (Titan V2),Third-party APIs and services (Bedrock),182.0,1M tokens,0.02,3.64,Bedrock pricing page 2026-12-03,multi-query retrieval: 4 queries x ~50 tokens per offer
+Service agent LLM input tokens (Claude Haiku 4.5),Third-party APIs and services (Bedrock),3168.2,1M tokens,1.1,3485.02,Bedrock pricing page 2026-12-03,"all routine contacts (14,000/day x 62%) reach the agent; 4 model calls x 3,000 tokens per contact"
+Service agent LLM output tokens (Claude Haiku 4.5),Third-party APIs and services (Bedrock),316.82,1M tokens,5.5,1742.51,Bedrock pricing page 2026-12-03,4 calls x 300 output tokens per contact
+ML engineer: pipeline/model maintenance,Human labor,40,hr,80,3200,handout labor rate $80/hr,"retrain review, data fixes, dependency updates"
+On-call engineer (Lab 6 runbooks),Human labor,20,hr,80,1600,handout labor rate $80/hr,alert triage and incidents across 3 systems
+Model approval + fairness review,Human labor,6,hr,80,480,handout labor rate $80/hr,ML lead approves each registry version (Lab 4 manual gate)
+Offer quality review (sample of generated offers),Human labor,20,hr,80,1600,handout labor rate $80/hr,marketing analyst reads ~200 offers/week for policy errors (Lab 3 found tier errors)
+Agent escalation review and prompt tuning,Human labor,20,hr,80,1600,handout labor rate $80/hr,CX analyst reviews escalated and low-CSAT contacts
+CloudWatch alarms (3 systems),Platform and tooling,21,alarm-month,0.1,2.1,rate card API 2026-12-03,7 alarms per system (Lab 6 had 7) x 3
+CloudWatch custom metrics (3 systems),Platform and tooling,30,metric-month,0.3,9.0,"rate card API 2026-12-03 (0-10,000 tier, NOT the $0.02 tier)",~10 custom metrics per system
+CI builds on every push (CodeBuild general1.medium),Platform and tooling,160,build-min,0.01,1.6,AWS CodeBuild pricing page 2026-12-03,~40 pushes/month x 4 build-min
+MLflow App experiment tracking,Platform and tooling,730,hr,0.0,0.0,"handout (MLflow App is serverless, no charge)",the Tracking Server alternative would be 730 hr x $0.60 = $438/month; not used

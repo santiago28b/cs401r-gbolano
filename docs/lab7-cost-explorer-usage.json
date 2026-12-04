@@ -1,0 +1,2097 @@
+{
+    "GroupDefinitions": [
+        {
+            "Type": "DIMENSION",
+            "Key": "SERVICE"
+        },
+        {
+            "Type": "DIMENSION",
+            "Key": "USAGE_TYPE"
+        }
+    ],
+    "ResultsByTime": [
+        {
+            "TimePeriod": {
+                "Start": "2026-09-01",
+                "End": "2026-10-01"
+            },
+            "Total": {},
+            "Groups": [
+                {
+                    "Keys": [
+                        "AWS CloudShell",
+                        "DataTransfer-Regional-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000379533",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS CloudShell",
+                        "USE1-DataTransfer-xAZ-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0033660065",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS CloudShell",
+                        "USE1-DataTransfer-xAZ-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0160455434",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Data Transfer",
+                        "USE1-USE2-AWS-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE1-Catalog-Request"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "28",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE2-Catalog-Request"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "24",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Key Management Service",
+                        "us-east-1-KMS-Requests"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "18",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Key Management Service",
+                        "us-east-2-KMS-Requests"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Secrets Manager",
+                        "USE1-AWSSecretsManagerAPIRequest"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "API Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Secrets Manager",
+                        "USE2-AWSSecretsManagerAPIRequest"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "API Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Service Catalog",
+                        "USE1-SC-API-Calls"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "9",
+                            "Unit": "API Calls"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon DynamoDB",
+                        "ReadRequestUnits"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "27",
+                            "Unit": "ReadRequestUnits"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon DynamoDB",
+                        "WriteRequestUnits"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "20",
+                            "Unit": "WriteRequestUnits"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "DataTransfer-Regional-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000001565",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "NatGateway-Hours"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APS1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000002347",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APS2-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.000000041",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-EUC1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000003912",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-USE2-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000000969",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Elastic Compute Cloud - Compute",
+                        "DataTransfer-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000738847",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Elastic File System",
+                        "USE1-TimedStorage-ByteHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000003178",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-Studio:JupyterLab-ml.t3.medium"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.02911444",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-Studio:VolumeUsage.gp3"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.1165600263",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "USE2-Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Queue Service",
+                        "Requests-RBP"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Queue Service",
+                        "USE2-Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "DataTransfer-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0003618654",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "DataTransfer-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0004610642",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "Global-Bucket-Hrs-FreeTier"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.055555556",
+                            "Unit": "Bucket-Mo"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "145",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "Requests-Tier2"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "271",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "TimedStorage-ByteHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000371793",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "USE1-USE2-AWS-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000013665",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "USE2-Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Virtual Private Cloud",
+                        "USE1-PublicIPv4:IdleAddress"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.044722",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Virtual Private Cloud",
+                        "USE1-PublicIPv4:InUseAddress"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "2.071944",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "CW:GMD-Metrics"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "664",
+                            "Unit": "Metrics"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "USE1-DataProcessing-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.000029291",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "USE1-TimedStorage-ByteHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000046826",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                }
+            ],
+            "Estimated": false
+        },
+        {
+            "TimePeriod": {
+                "Start": "2026-10-01",
+                "End": "2026-11-01"
+            },
+            "Total": {},
+            "Groups": [
+                {
+                    "Keys": [
+                        "AWS CloudFormation",
+                        "USE1-Resource-Operation-Count"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "14",
+                            "Unit": "Count"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS CodePipeline",
+                        "USE1-actionExecutionMinute"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "20",
+                            "Unit": "Minutes"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Data Transfer",
+                        "USE1-USE2-AWS-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Data Transfer",
+                        "USW2-USE1-AWS-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE1-Catalog-Request"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "246",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE1-Catalog-Storage"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.5860210582",
+                            "Unit": "Obj-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE1-Crawler-DPU-Hour"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.267834",
+                            "Unit": "DPU-Hour"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE1-ETL-DPU-Hour"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.559999",
+                            "Unit": "DPU-Hour"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE2-Catalog-Request"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "61",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Key Management Service",
+                        "us-east-1-KMS-Requests"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "970",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Key Management Service",
+                        "us-east-2-KMS-Requests"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "1",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Secrets Manager",
+                        "USE2-AWSSecretsManagerAPIRequest"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "1",
+                            "Unit": "API Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Athena",
+                        "USE1-DataScannedInTB"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00013",
+                            "Unit": "TB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Bedrock",
+                        "USE1-TitanEmbeddingV2-Text-input-tokens"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "12.905",
+                            "Unit": "1K tokens"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon DynamoDB",
+                        "ReadRequestUnits"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "42",
+                            "Unit": "ReadRequestUnits"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon DynamoDB",
+                        "WriteRequestUnits"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "54",
+                            "Unit": "WriteRequestUnits"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "DataTransfer-Regional-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0840111117",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "NatGateway-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.744510661",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "NatGateway-Hours"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "146",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APE1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000004848",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APE2-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000000373",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APN1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00000011",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APN2-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000001398",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APS1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000149791",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APS2-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000002252",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APS3-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000006075",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APS5-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000000559",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-CAN1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000004056",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-EUC1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000002831",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-EUN1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00000007",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-EUS1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000000782",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-EUW2-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000001936",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-SAE1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000004249",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-USE2-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000442102",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-USW2-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000015222",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Elastic Compute Cloud - Compute",
+                        "DataTransfer-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0057959241",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Elastic Compute Cloud - Compute",
+                        "DataTransfer-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000153086",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Elastic File System",
+                        "USE1-TimedStorage-ByteHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000011165",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "DataTransfer-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00000181",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "DataTransfer-Regional-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.01061613",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-FeatureStore:ReadRequestUnits"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "5",
+                            "Unit": "ReadRequestUnits"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-FeatureStore:TimedAndPITRStorage"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0002827206",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-FeatureStore:WriteRequestUnits"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "29997",
+                            "Unit": "WriteRequestUnits"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-TrSpt:ml.g5.4xlarge"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.04361111",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "DataTransfer-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00002223",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "DataTransfer-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000072879",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "DeliveryAttempts-SMTP"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "Notifications"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "25",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "USE2-Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "1",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Queue Service",
+                        "USE2-Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "1",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "DataTransfer-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0261860587",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "DataTransfer-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0344414051",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "Global-Bucket-Hrs-FreeTier"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.1317204075",
+                            "Unit": "Bucket-Mo"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "575",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "Requests-Tier2"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3318",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "TagStorage-TagHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3.1935483831",
+                            "Unit": "Tag-Mo"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "TimedStorage-ByteHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0048133609",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "USE1-USE2-AWS-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000003864",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "USE2-Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "3",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "USW2-Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "1",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "USW2-USE1-AWS-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00000008",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Virtual Private Cloud",
+                        "USE1-PublicIPv4:IdleAddress"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.136113",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Virtual Private Cloud",
+                        "USE1-PublicIPv4:InUseAddress"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "143.956112",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "CW:AlarmMonitorUsage"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0005600358",
+                            "Unit": "Alarms"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "CW:MetricMonitorUsage"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0174731183",
+                            "Unit": "Metrics"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "CW:Requests"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "7",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "USE1-DataProcessing-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0049391939",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "USE1-TimedStorage-ByteHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000680244",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Claude Haiku 4.5 (Amazon Bedrock Edition)",
+                        "USE1-MP:USE1_InputTokenCount-Units"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.13567",
+                            "Unit": "1M tokens"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Claude Haiku 4.5 (Amazon Bedrock Edition)",
+                        "USE1-MP:USE1_OutputTokenCount-Units"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.021422",
+                            "Unit": "1M tokens"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "CodeBuild",
+                        "USE1-Build-Min:Linux:g1.medium"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "15",
+                            "Unit": "Minutes"
+                        }
+                    }
+                }
+            ],
+            "Estimated": false
+        },
+        {
+            "TimePeriod": {
+                "Start": "2026-11-01",
+                "End": "2026-12-01"
+            },
+            "Total": {},
+            "Groups": [
+                {
+                    "Keys": [
+                        "AWS CloudFormation",
+                        "USE1-Resource-Operation-Count"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "14",
+                            "Unit": "Count"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS CodePipeline",
+                        "USE1-actionExecutionMinute"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "44",
+                            "Unit": "Minutes"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Cost Explorer",
+                        "USE1-APIRequest"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "1",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Data Transfer",
+                        "USW2-USE1-AWS-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE1-Catalog-Request"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "164",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE1-Catalog-Storage"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0444444448",
+                            "Unit": "Obj-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE1-Crawler-DPU-Hour"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.177557",
+                            "Unit": "DPU-Hour"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE1-ETL-DPU-Hour"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.371667",
+                            "Unit": "DPU-Hour"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Glue",
+                        "USE2-Catalog-Request"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "60",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AWS Key Management Service",
+                        "us-east-1-KMS-Requests"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "318",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Athena",
+                        "USE1-DataScannedInTB"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00002",
+                            "Unit": "TB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon DynamoDB",
+                        "ReadRequestUnits"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "19",
+                            "Unit": "ReadRequestUnits"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon DynamoDB",
+                        "WriteRequestUnits"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "32",
+                            "Unit": "WriteRequestUnits"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "DataTransfer-Regional-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0568008605",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "NatGateway-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.6483736412",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "NatGateway-Hours"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "9",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APS1-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000007881",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-APS3-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00000004",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-USE2-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.000002075",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "EC2 - Other",
+                        "USE1-USW2-AWS-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00000004",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Elastic Compute Cloud - Compute",
+                        "DataTransfer-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00038412",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Elastic Compute Cloud - Compute",
+                        "DataTransfer-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000007393",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Elastic File System",
+                        "USE1-TimedStorage-ByteHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000000711",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "DataTransfer-Regional-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00707742",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-FeatureStore:TimedAndPITRStorage"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00001826",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-FeatureStore:WriteRequestUnits"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "19998",
+                            "Unit": "WriteRequestUnits"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-Host:VolumeUsage.gp2"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0759907026",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-Host:ml.m5.large"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "5.44421944",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-Host:ml.t2.medium"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "2.78988888",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-Hst:Data-Bytes-In"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00011123",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-Hst:Data-Bytes-Out"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00006091",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-Processing:VolumeUsage.gp2"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00099537",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-Processing:ml.t3.medium"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.03583333",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon SageMaker",
+                        "USE1-TrSpt:ml.g5.4xlarge"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.03027778",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "DataTransfer-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000163065",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "DataTransfer-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0000091981",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "DeliveryAttempts-SMTP"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "4",
+                            "Unit": "Notifications"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Notification Service",
+                        "Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "78",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "DataTransfer-In-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.026740016",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "DataTransfer-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0072809952",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "Global-Bucket-Hrs-FreeTier"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.131944441",
+                            "Unit": "Bucket-Mo"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "408",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "Requests-Tier2"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "1797",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "TimedStorage-ByteHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0030256823",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "USE2-Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "4",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "USW2-Requests-Tier1"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "1",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Simple Storage Service",
+                        "USW2-USE1-AWS-Out-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00000008",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Virtual Private Cloud",
+                        "USE1-PublicIPv4:IdleAddress"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.115279",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "Amazon Virtual Private Cloud",
+                        "USE1-PublicIPv4:InUseAddress"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "7.783333",
+                            "Unit": "Hrs"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "CW:AlarmMonitorUsage"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0159722223",
+                            "Unit": "Alarms"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "CW:CompositeAlarmMonitorUsage"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.00023148",
+                            "Unit": "Alarms"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "CW:MetricMonitorUsage"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.1291666499",
+                            "Unit": "Metrics"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "CW:Requests"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "533",
+                            "Unit": "Requests"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "DashboardsUsageHour-Basic"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0986111119",
+                            "Unit": "Dashboards"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "USE1-DataProcessing-Bytes"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.0045594577",
+                            "Unit": "GB"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "AmazonCloudWatch",
+                        "USE1-TimedStorage-ByteHrs"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.000269396",
+                            "Unit": "GB-Month"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "CodeBuild",
+                        "USE1-Build-Min:Linux:g1.medium"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "42",
+                            "Unit": "Minutes"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)",
+                        "USW2-MP:USW2_cache_write_tokens_30m_standard-Units"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.038034",
+                            "Unit": "1M tokens"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)",
+                        "USW2-MP:USW2_input_tokens_standard-Units"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.000002",
+                            "Unit": "1M tokens"
+                        }
+                    }
+                },
+                {
+                    "Keys": [
+                        "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)",
+                        "USW2-MP:USW2_output_tokens_standard-Units"
+                    ],
+                    "Metrics": {
+                        "UsageQuantity": {
+                            "Amount": "0.000013",
+                            "Unit": "1M tokens"
+                        }
+                    }
+                }
+            ],
+            "Estimated": false
+        }
+    ],
+    "DimensionValueAttributes": []
+}

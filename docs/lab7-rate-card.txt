@@ -1,0 +1,126 @@
+Rate card pulled 2026-12-03T17:41:09 (AWS Price List API, us-east-1)
+
+=== SageMaker Hosting ml.t2.medium ===
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --output json --filters Type=TERM_MATCH,Field=regionCode,Value=us-east-1 Type=TERM_MATCH,Field=instanceName,Value=ml.t2.medium
+usagetype=USE1-Host:ml.t2.medium | unit=Hrs | tier=0-Inf | USD=0.0560000000
+    description: $0.056 per Hosting ml.t2.medium hour in US East (N. Virginia)
+
+=== SageMaker Hosting ml.m5.large ===
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --output json --filters Type=TERM_MATCH,Field=regionCode,Value=us-east-1 Type=TERM_MATCH,Field=instanceName,Value=ml.m5.large
+usagetype=USE1-Host:ml.m5.large | unit=Hrs | tier=0-Inf | USD=0.1150000000
+    description: $0.115 per Hosting ml.m5.large hour in US East (N. Virginia)
+
+=== SageMaker Processing ml.t3.medium ===
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --output json --filters Type=TERM_MATCH,Field=regionCode,Value=us-east-1 Type=TERM_MATCH,Field=instanceName,Value=ml.t3.medium
+usagetype=USE1-Processing:ml.t3.medium | unit=Hrs | tier=0-Inf | USD=0.0500000000
+    description: $0.05 per Processing ml.t3.medium hour in US East (N. Virginia)
+
+=== SageMaker Training ml.g5.4xlarge (Lab 4 pipeline) ===
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 --output json --filters Type=TERM_MATCH,Field=regionCode,Value=us-east-1 Type=TERM_MATCH,Field=instanceName,Value=ml.g5.4xlarge
+usagetype=USE1-Train:ml.g5.4xlarge | unit=Hrs | tier=0-Inf | USD=2.0300000000
+    description: $2.030 per Training ml.g5.4xlarge hour in US East (N. Virginia)
+
+=== CodeBuild Linux general1.medium (Lab 4 CI) ===
+$ aws pricing get-products --service-code AWSCodeBuild --region us-east-1 --output json --filters Type=TERM_MATCH,Field=regionCode,Value=us-east-1
+(no matching price dimensions)
+
+=== Glue ETL / Crawler DPU-hour ===
+$ aws pricing get-products --service-code AWSGlue --region us-east-1 --output json --filters Type=TERM_MATCH,Field=regionCode,Value=us-east-1
+usagetype=USE1-Catalog-Discovery-Storage-GB-Hour | unit=GB-Mo | tier=0-Inf | USD=0.1000000000
+    description: $0.10 per GB-Mo for Catalog-Discovery-Storage-GB-Hour in US East (N. Virginia)
+usagetype=USE1-Catalog-Discovery-WriteRequest | unit=Request | tier=0-Inf | USD=0.0000180000
+    description: $0.000018 per Request for Catalog-Discovery-WriteRequest in US East (N. Virginia)
+usagetype=USE1-Catalog-Lineage-Post | unit=API Calls | tier=0-Inf | USD=0.0000225000
+    description: $0.0000225 per API Call for Catalog-Lineage-Post in US East (N. Virginia)
+usagetype=USE1-Catalog-Request | unit=Request | tier=0-Inf | USD=0.0000010000
+    description: $1 per 1,000,000 requests for AWS Glue Data Catalog request
+usagetype=USE1-Catalog-SearchRequest | unit=Request | tier=0-Inf | USD=0.0000070000
+    description: $0.000007 per Request for Catalog-SearchRequest in US East (N. Virginia)
+usagetype=USE1-Catalog-Storage | unit=Obj-Month | tier=0-Inf | USD=0.0000100000
+    description: $1 per 100,000 objects per month for AWS Glue Data Catalog storage
+usagetype=USE1-Column-Statistics-DPU-Hour | unit=DPU-Hour | tier=0-Inf | USD=0.4400000000
+    description: $0.44 per Data Processing Unit-Hour for AWS Glue Catalog Statistics
+usagetype=USE1-Crawler-DPU-Hour | unit=DPU-Hour | tier=0-Inf | USD=0.4400000000
+    description: $0.44 per Data Processing Unit-Hour for AWS Glue crawler
+usagetype=USE1-DBrew-Node-Hour | unit=Node-hour | tier=0-Inf | USD=0.4800000000
+    description: $0.48 per node hour for AWS Glue DataBrew jobs in US East (N. Virginia)
+usagetype=USE1-DBrew-Sessions | unit=Sessions | tier=0-Inf | USD=1.0000000000
+    description: $1 per session for AWS Glue DataBrew interactive sessions in US East (N. Virginia)
+usagetype=USE1-DEVED-DPU-Hour | unit=DPU-Hour | tier=0-Inf | USD=0.4400000000
+    description: $0.44 per Data Processing Unit-Hour for AWS Glue development endpoints
+usagetype=USE1-ETL-DPU-Hour | unit=DPU-Hour | tier=0-Inf | USD=0.4400000000
+    description: $0.44 per Data Processing Unit-Hour for AWS Glue ETL job
+usagetype=USE1-ETL-DPU-Hour-Gen2 | unit=DPU-Hour | tier=0-Inf | USD=0.3080000000
+    description: $0.308 per Data Processing Unit-Hour for AWS Glue ETL Job Run Glue 6.0+
+usagetype=USE1-ETL-DPU-Hour-Graviton-Gen2 | unit=DPU-Hour | tier=0-Inf | USD=0.2770000000
+    description: $0.277 per Data Processing Unit-Hour for AWS Glue ETL Job Run Graviton Glue 6.0+
+usagetype=USE1-ETL-Flex-DPU-Hour | unit=DPU-Hour | tier=0-Inf | USD=0.2900000000
+    description: $0.29 per Data Processing Unit-Hour for AWS Glue Flex ETL job
+usagetype=USE1-ETL-Flex-DPU-Hour-Gen2 | unit=DPU-Hour | tier=0-Inf | USD=0.2030000000
+    description: $0.203 per Data Processing Unit-Hour for AWS Glue ETL Flex Job Run Glue 6.0+
+usagetype=USE1-ETL-M-DPU-Hour | unit=M-DPU-Hour | tier=0-Inf | USD=0.5200000000
+    description: $0.52 per Memory optimized Data Processing Unit-Hour for AWS Glue ETL Memory-Optimized Job Run
+usagetype=USE1-ETL-M-DPU-Hour-Gen2 | unit=M-DPU-Hour | tier=0-Inf | USD=0.3640000000
+    description: $0.364 per Memory optimized Data Processing Unit-Hour for AWS Glue ETL Memory-Optimized Job Run Glue 6.0+
+usagetype=USE1-ETL-M-DPU-Hour-Graviton-Gen2 | unit=M-DPU-Hour | tier=0-Inf | USD=0.3280000000
+    description: $0.328 per Memory optimized Data Processing Unit-Hour for AWS Glue ETL Memory-Optimized Job Run Graviton Glue 6.0+
+usagetype=USE1-ETL-MemOptimized-DPU-Hour | unit=M-DPU-Hour | tier=0-Inf | USD=0.4400000000
+    description: $0.44 per Memory optimized Data Processing Unit-Hour for AWS Glue for Ray job
+usagetype=USE1-GlueInteractiveSession-DPU-Hour | unit=DPU-Hour | tier=0-Inf | USD=0.4400000000
+    description: $0.44 per Data Processing Unit-Hour for AWS Glue interactive sessions and job notebooks
+usagetype=USE1-GlueInteractiveSession-DPU-Hour-Gen2 | unit=DPU-Hour | tier=0-Inf | USD=0.3080000000
+    description: $0.308 per Data Processing Unit-Hour for AWS Glue ETL Interactive Session Glue 6.0+
+usagetype=USE1-GlueInteractiveSession-DPU-Hour-Graviton-Gen2 | unit=DPU-Hour | tier=0-Inf | USD=0.2770000000
+    description: $0.277 per Data Processing Unit-Hour for AWS Glue ETL Interactive Session Graviton Glue 6.0+
+usagetype=USE1-GlueInteractiveSession-MemOptimized-DPU-Hour | unit=M-DPU-Hour | tier=0-Inf | USD=0.4400000000
+    description: $0.44 per Memory optimized Data Processing Unit-Hour for AWS Glue for Ray interactive sessions and job notebooks
+usagetype=USE1-Materialized-View-Refresh-DPU-Hour | unit=DPU-Hour | tier=0-Inf | USD=0.4400000000
+    description: $0.44 per DPU-Hour for Materialized-View-Refresh-DPU-Hour in US East (N. Virginia)
+usagetype=USE1-Optimization-DPU-Hour | unit=DPU-Hour | tier=0-Inf | USD=0.4400000000
+    description: $0.44 per Data Processing Unit-Hour for optimizing Iceberg tables with compaction.
+usagetype=USE1-zeroETL-App-IngestionVolume-GB | unit=GB | tier=0-Inf | USD=1.5000000000
+    description: $1.50 per GB of AWS Glue data ingestion from any application, billed per MB
+usagetype=USE1-zeroETL-Lakehouse-Compute-DPU-Hour | unit=DPU-Hour | tier=0-Inf | USD=0.4400000000
+    description: $0.44 per AWS Glue DPU Hour for compute to process zero-ETL data written to Amazon S3
+
+=== CloudWatch custom metrics + alarms ===
+$ aws pricing get-products --service-code AmazonCloudWatch --region us-east-1 --output json --filters Type=TERM_MATCH,Field=regionCode,Value=us-east-1
+usagetype=CW:AlarmMonitorUsage | unit=Alarms | tier=0-Inf | USD=0.1000000000
+    description: $0.10 per alarm metric month (standard resolution) - US East (Northern Virginia)
+usagetype=CW:CompositeAlarmMonitorUsage | unit=Alarms | tier=0-Inf | USD=0.5000000000
+    description: $0.50 per composite alarm month - US East (Northern Virginia)
+usagetype=CW:HighResAlarmMonitorUsage | unit=Alarms | tier=0-Inf | USD=0.3000000000
+    description: $0.30 per alarm metric month (high resolution) - US East (Northern Virginia)
+usagetype=CW:LogAlarmMonitorUsage | unit=Alarms | tier=0-Inf | USD=0.1000000000
+    description: $0.10 per Alarm in US East (N. Virginia)
+usagetype=CW:MetricMonitorUsage | unit=Metrics | tier=1000000-Inf | USD=0.0200000000
+    description: $0.02 per metric-month  for over 1,000,000 metrics - US East (Northern Virginia)
+usagetype=CW:MetricMonitorUsage | unit=Metrics | tier=250000-1000000 | USD=0.0500000000
+    description: $0.05 per metric-month for the next 750,000 metrics - US East (Northern Virginia)
+usagetype=CW:MetricMonitorUsage | unit=Metrics | tier=10000-250000 | USD=0.1000000000
+    description: $0.10 per metric-month for the next 240,000 metrics - US East (Northern Virginia)
+usagetype=CW:MetricMonitorUsage | unit=Metrics | tier=0-10000 | USD=0.3000000000
+    description: $0.30 per metric-month for the first 10,000 metrics - US East (Northern Virginia)
+usagetype=CW:PromQLAlarmMonitorUsage | unit=Alarms | tier=0-Inf | USD=0.1000000000
+    description: $0.10 per Alarm in US East (N. Virginia)
+
+=== S3 Standard storage ===
+$ aws pricing get-products --service-code AmazonS3 --region us-east-1 --output json --filters Type=TERM_MATCH,Field=regionCode,Value=us-east-1
+usagetype=Annotation-TimedStorage-ByteHrs | unit=GB-Mo | tier=0-Inf | USD=0.0230000000
+    description: $0.023 per GB-Mo of Storage in Annotations 
+usagetype=Tables-TimedStorage-ByteHrs | unit=GB-Mo | tier=512000-Inf | USD=0.0242000000
+    description: $0.0242 per GB-Mo for Over 500 TB of Storage in S3 Table Buckets in US East (N. Virginia)
+usagetype=Tables-TimedStorage-ByteHrs | unit=GB-Mo | tier=51200-512000 | USD=0.0253000000
+    description: $0.0253 per GB-Mo for Next 450 TB of Storage in S3 Table Buckets in US East (N. Virginia)
+usagetype=Tables-TimedStorage-ByteHrs | unit=GB-Mo | tier=0-51200 | USD=0.0265000000
+    description: $0.0265 per GB-Mo for First 50 TB of Storage in S3 Table Buckets in US East (N. Virginia)
+usagetype=TimedStorage-ByteHrs | unit=GB-Mo | tier=512000-Inf | USD=0.0210000000
+    description: $0.021 per GB - storage used / month over 500 TB
+usagetype=TimedStorage-ByteHrs | unit=GB-Mo | tier=51200-512000 | USD=0.0220000000
+    description: $0.022 per GB - next 450 TB / month of storage used
+usagetype=TimedStorage-ByteHrs | unit=GB-Mo | tier=0-51200 | USD=0.0230000000
+    description: $0.023 per GB - first 50 TB / month of storage used
+usagetype=USE1-Files-TimedStorage-ByteHrs | unit=GB-Mo | tier=0-Inf | USD=0.3000000000
+    description: $0.30 per GB-Mo of Storage in Files 
+usagetype=Vectors-TimedStorage-ByteHrs | unit=GB-Mo | tier=0-Inf | USD=0.0600000000
+    description: $0.06 per GB-Mo of Storage in Vectors 
