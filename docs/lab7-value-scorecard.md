@@ -98,7 +98,7 @@ Scale: 2.1M customers scored daily = 2,100,000 x 30.42 days = **63,875,000 predi
 
 **Allocation.** The feature pipeline feeds two models: churn and offer generation (offers read the same customer profile). The service agent does not use it. So churn carries 50%.
 
-**Near-zero component: training.** ✍️ SANTI (1 sentence): training is ~$0.00006 per 1,000 because ... (hint: it runs once a month on a ~2 min / ~1 hr spot job inside the Lab 4 pipeline; the real cost moved to the engineer's time to review and approve each model, which is in the human labor row, not on any AWS bill).
+**Near-zero component: training.** Training runs about once a month as a ~1 hour spot job inside the Lab 4 pipeline, which is about $4 a month, so per prediction it is almost zero. The cost did not disappear, it moved: the expensive part is the person who reviews and approves each new model, and that sits in the human labor row, not on the AWS bill.
 
 Note: the case overview says churn is scored **weekly** (Monday 6 AM ET). This section uses daily as Task 2b asks. Weekly scoring would cut reads and pipeline runs by 7x.
 
@@ -116,7 +116,7 @@ Note: the case overview says churn is scored **weekly** (Monday 6 AM ET). This s
 
 **Against the $85,000/month budget:** $18,046 is **21%** of the budget. Bedrock tokens (48%) and people (47%) are 96% of the total; all AWS infrastructure together is $831 (5%).
 
-✍️ SANTI (2-3 sentences): what does this imply about which decisions actually matter? (hint: instance sizing barely moves the total; token volume per offer/contact and human review hours do. Mention the MLflow choice: App = $0 vs Tracking Server 730 hr x $0.60 = $438/month, ~$5,300/year per environment, for the same job.)
+**What this means:** the platform is well under budget, and the servers are not where the money goes. All AWS infrastructure together is only $831 a month (5%), so shrinking servers can't save much. If a manager wants to save money, the decisions that matter are people's time (47%) and AI tokens per offer and per contact (48%). Architecture choices also matter more than trimming usage: picking the free MLflow App instead of the Tracking Server (730 hr x $0.60 = $438/month, about $5,300 a year per environment) saved more than all the Glue crawler, S3 and CloudWatch costs together, with zero extra effort.
 
 ### 2d. One cost optimization
 
@@ -127,7 +127,16 @@ Facts for you (the tradeoff text is yours):
 - **Saving:** $157.41/month, **93.8%** (weekly: $166.41, 99.1%). Per 1,000 predictions the total drops from $0.00633 to $0.00386.
 - **Lab 6 SLOs to check** (`docs/lab6-runbook.md`): availability 99.5% of requests, latency p95 < 20 ms, prediction quality, fairness.
 
-✍️ SANTI: the tradeoff. Which of the 4 SLOs survive? Which ones no longer make sense or break (hint: no requests means no request latency or request availability; Lab 6 drift monitoring reads endpoint data capture, which disappears; canary rollout and the 90 s rollback go away; a customer who becomes risky after the daily run waits until the next run). What would you replace each broken SLO with?
+**Tradeoff, checked against my 4 Lab 6 SLOs:**
+
+| Lab 6 SLO | After the change |
+|---|---|
+| Availability 99.5% of requests | No longer applies (no live requests). Replaced with: the daily batch job succeeds and scores are ready by 6 AM. |
+| Latency p95 < 20 ms | No longer applies (nobody waits on a response). Replaced with: the batch job finishes in under 3 hours. |
+| Prediction quality (Recall@10% >= 0.25) | Survives as is: same model, same scores. |
+| Fairness across loyalty tiers | Survives as is: same model, same scores. |
+
+What I give up: the canary rollout and the 90-second rollback go away (a bad model is caught by checking the batch output before marketing uses it). The Lab 6 drift check read the endpoint's data capture, so it has to read the batch input files instead. A customer who turns risky right after a run waits until the next day's scores. For a weekly retention campaign that is fine, so the trade is worth it: we pay $10 instead of $168 a month for the same scores.
 
 ## 3. Executive Value Scorecard
 
