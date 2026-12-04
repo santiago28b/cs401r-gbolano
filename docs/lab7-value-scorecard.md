@@ -201,18 +201,18 @@ Benchmark source: Chargebee, "Retention for eCommerce Subscriptions: The Ultimat
 | Field | Value |
 |-------|-------|
 | 1. System name | Churn Prediction (XGBoost, registry `northstar-churn-models`) |
-| 2. Business objective | ✍️ |
-| 3. Value dimension (efficiency / revenue / risk / experience) | ✍️ |
-| 4. Primary metric | ✍️ |
-| 5. Guardrail metrics (>=2) | ✍️ |
-| 6. Attribution method | ✍️ |
-| 7. Counterfactual | ✍️ (concrete: what the retention team does today without the model, e.g. a days-since-last-purchase > 60 rule; the recency-only baseline scores 0.7208 vs 0.7854) |
-| 8. Measurement window | ✍️ |
-| 9. Time to observe outcome | 90 days (the churn label window) ✍️ + how you handle the gap |
-| 10. Confidence level (Low / Medium / High) | ✍️ |
-| 11. Known confounders | ✍️ |
-| 12. Financial conversion logic | ✍️ (kept customers x $340 LTV - offer cost - platform cost) |
-| 13. Metric owner and review cadence | ✍️ |
+| 2. Business objective | Lower yearly churn by finding at-risk customers before they leave, so the retention team can reach them in time. |
+| 3. Value dimension (efficiency / revenue / risk / experience) | Revenue: the customer lifetime value we keep ($340 per customer kept). |
+| 4. Primary metric | 90-day retention rate of contacted customers minus the 90-day retention rate of the holdout group. |
+| 5. Guardrail metrics (>=2) | (1) Discount given away stays under 20% of revenue on redeemed orders (no deeper than the old generic discount). (2) Unsubscribe / opt-out rate of contacted customers does not go up compared with the holdout. |
+| 6. Attribution method | Randomized holdout: each week, 10% of the customers the model flags are randomly held out. |
+| 7. Counterfactual | What the holdout group gets is what NorthStar does today: the same generic 20% discount, sent to customers picked by a simple rule (no purchase in the last 60 days). A "days since last purchase" rule alone scores 0.72 vs the model's 0.79 at ranking who will leave (AUC, Lab 4 v7), so the rule already finds many of the same people; the test measures what the model and the personalized offer add on top of that. |
+| 8. Measurement window | Each weekly group is followed for 90 days after it is contacted. Results are read monthly as groups pass day 90, and the full verdict on the 18% -> 14% target comes after 12 months. |
+| 9. Time to observe outcome | 90 days (the churn label window). Before day 90 we only report early signals (reach rate, redemption rate), clearly labeled as not results yet. No churn or revenue result is reported for a group until its 90 days are over, so the measurement window is never shorter than the outcome. |
+| 10. Confidence level (Low / Medium / High) | Low. Nothing has been tested on real customers yet; the model was only measured on a 10,000-customer sample, and how often the offer keeps a customer has never been measured. |
+| 11. Known confounders | Holidays and seasons (people buy less or more at certain times of the year) and the economy (customers spend less in a bad economy). The holdout cancels most of this because both groups live through the same season and economy at the same time. |
+| 12. Financial conversion logic | (holdout churn rate - offer group churn rate) x customers contacted x $340 LTV - discounts given - platform cost. |
+| 13. Metric owner and review cadence | Maya Chen (Chief Data Officer), reviewed monthly; quarterly review with Robert Hess (CFO). |
 
 ## 5. Measurement Reflection
 
