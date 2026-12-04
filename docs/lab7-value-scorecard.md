@@ -13,24 +13,24 @@ Owners: Maya Chen (CDO), David Park (VP Marketing), Priya Nair (VP Customer Expe
 
 | Layer | Metric | Calculation | Owner | Frequency | Decision it informs |
 |---|---|---|---|---|---|
-| Model / System | Recall@10% | churners in the top 10% of scores / all churners, on the 90-day label of the latest scored cohort (v7: 0.3258) | | | |
-| Model / System | p95 inference latency | CloudWatch `ModelLatency` p95, microseconds (measured ~4,100 us) | | | |
-| Model Output | Weekly alert volume | count of customers above the top-10% score cutoff per scoring run (~210,000 at 2.1M customers) | | | |
-| Model Output | Score distribution shift | PSI of this run's score distribution vs the training baseline (Lab 6 drift job) | | | |
-| User Experience | Offer acceptance rate | redeemed retention offers / offers sent to flagged customers, per campaign | | | |
-| User Experience | Campaign reach rate | flagged customers actually contacted (email/app delivered) / flagged customers | | | |
-| Business Outcome | 90-day retention rate of contacted customers | contacted customers still active 90 days after contact / contacted customers | | | |
-| Business Outcome | Prevented churn revenue | (holdout churn rate - treated churn rate) x treated customers x $340 LTV | | | |
+| Model / System | Recall@10% | churners in the top 10% of scores / all churners, on the 90-day label of the latest scored cohort (v7: 0.3258) | James Wu (VP of Technology) | weekly, every scoring run | If it drops under 0.25 (the Lab 4 promotion gate), block the new model and keep the current one. |
+| Model / System | p95 inference latency | CloudWatch `ModelLatency` p95, microseconds (measured ~4,100 us) | James Wu (VP of Technology) | daily | If p95 goes over 20 ms (20,000 us, the Lab 6 SLO), roll back to the previous model (Lab 6 runbook, option A). |
+| Model Output | Weekly alert volume | count of customers above the top-10% score cutoff per scoring run (~210,000 at 2.1M customers) | David Park (VP of Marketing) | weekly | If it changes more than 20% up or down in one week, hold that week's offers and check what is going on with the ML engineer: a broken model or data, or a real seasonal change like the holidays. |
+| Model Output | Score distribution shift | PSI of this run's score distribution vs the training baseline (Lab 6 drift job) | James Wu (VP of Technology) | weekly | If PSI goes over 0.2, check whether it is data drift or concept drift, then retrain and keep monitoring. |
+| User Experience | Offer acceptance rate | redeemed retention offers / offers sent to flagged customers, per campaign | David Park (VP of Marketing) | weekly, per campaign | If it falls below 6% (today's generic-discount rate), marketing changes the offer. The model is not retrained for this: it still finds the right customers, the offer is what is not working. |
+| User Experience | Campaign reach rate | flagged customers actually contacted (email/app delivered) / flagged customers | David Park (VP of Marketing) | weekly | If fewer than 90% of flagged customers get the offer, find out why. Bounced or wrong contact info: try another channel (app, SMS). Opted out: do not contact them on any channel (privacy rule). |
+| Business Outcome | 90-day retention rate of contacted customers | contacted customers still active 90 days after contact / contacted customers | Maya Chen (Chief Data Officer) | monthly, once each cohort reaches 90 days | If contacted customers do not stay at a higher rate than the holdout group, rethink the offers with the marketing team. |
+| Business Outcome | Prevented churn revenue | (holdout churn rate - treated churn rate) x treated customers x $340 LTV | Robert Hess (CFO) | quarterly | If prevented churn revenue is less than what the platform costs, the CFO scales back or pauses the retention program because it is not paying for itself. |
 
 **Causal links (churn)**
 
 | Link | Label | Why / validating experiment |
 |---|---|---|
-| Recall@10% -> alert volume | ✍️ | ✍️ |
-| Alert volume -> offer acceptance | ✍️ | ✍️ |
-| Offer acceptance -> 90-day retention | ✍️ | ✍️ |
+| Recall@10% -> weekly alert volume | Assumed | Recall was measured on 3,000 past test customers whose 90-day outcome is known; the weekly flags come from live customers whose outcome we don't know yet. Different customers, different window. **Experiment:** score the live customer base each week, wait 90 days, and check how many of the customers who actually left were in the flagged top 10%. |
+| Weekly alert volume -> offer acceptance | Assumed | No offer has been sent yet and no pipeline records who redeems. **Experiment:** send the offers to the flagged customers and log every redemption against the customer ID and the week they were flagged. |
+| Offer acceptance -> 90-day retention | Assumed | We never compared customers who got the offer with customers who didn't; someone who uses a discount may have stayed anyway. **Experiment:** the randomized holdout from Section 3: flagged customers are randomly split into offer vs no new offer, and after 90 days we compare how many stayed in each group. |
 
-Rule: Validated only if both metrics are measured on the same population, same window, by an existing pipeline. Everything else is Assumed and needs an experiment.
+Rule used: a link is Validated only if both metrics are measured on the same customers, over the same window, by a pipeline that already exists. Nothing has been sent to real customers yet, so every link is still Assumed.
 
 ### 1b. Offer generation (Track B)
 
