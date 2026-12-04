@@ -135,13 +135,13 @@ Facts for you (the tradeoff text is yours):
 ## NorthStar AI Platform — Q4 2026 Value Scorecard
 
 ### Platform Summary
-✍️ SANTI (2-3 sentences, no ML words)
+NorthStar loses 18% of its customers every year, about $128.5M in customer value. The platform scores every customer to find the ones most likely to leave, then writes them a personalized retention offer instead of the same 20% discount for everyone. Both systems were built and tested on a 10,000-customer sample; neither has been sent to real customers yet.
 
 ### Systems in Production
 | System | Business Metric | Current Performance | vs. Target | Status |
 |--------|----------------|---------------------|------------|--------|
-| Churn Prediction | ✍️ | ✍️ | ✍️ | ✍️ |
-| Offer Generation | ✍️ | ✍️ | ✍️ | ✍️ |
+| Churn Prediction | Yearly churn rate | 18% (not live yet); realistic result ~17.3% | Target 14%: will miss by ~3 points | Watch |
+| Offer Generation | Offer redemption rate | 6% today (generic discount); AI offers not sent yet | Target 12%: not measured | Action Required |
 
 ### Can We Hit the Stated Target?
 
@@ -162,19 +162,29 @@ Target: cut yearly churn from 18% to 14% within a year, contacting only the risk
 
 Bridge (stated once): the 32.6% catch rate was measured on my ~10,000-customer sample over a 90-day window (22% leave rate). Applying it to the 2.1M-customer, 18%-per-year base assumes the model ranks the full base about as well as the sample.
 
-✍️ SANTI: the plain-language verdict for Maya and Robert (3-5 sentences): can we hit 14%? what is realistic? what would have to change (catch more leavers, contact more than 10%, a stronger offer)?
+**Can we hit 14%? Not with the current plan.** Going from 18% to 14% means keeping 84,000 more customers a year out of the 378,000 who leave today. We only contact the riskiest 10% of customers, and the model catches about 1 in 3 of the people who will leave inside that group (about 123,000 people). To keep 84,000 of them, the offer would have to work on 68% of the people it reaches. Today our offer works on 6%, the goal for the new personalized offers is 12%, and good e-commerce companies get about 17%. A better model alone does not fix this: even a perfect one catches at most about 45% of leavers inside the top 10%, and the offer would still need to work 49% of the time.
+
+**What is realistic:** if the new offers reach the 12% goal, we keep about 14,800 customers a year and churn drops from 18% to about **17.3%**, worth about **$5M** a year in customer value. To get closer to 14% we would need both: contact more than the riskiest 10% of customers, and a much stronger offer than anything we have measured so far.
+
+Benchmark source: Chargebee, "Retention for eCommerce Subscriptions: The Ultimate Cheat Sheet" (average e-commerce save rate 17.4%; measured on customers who already reached a cancel page, so it is a friendly upper bound for us). Case baseline and target (6%, 12%): `northstar-scenario-overview.md`, System 2.
 
 ### Attribution
-✍️ SANTI: name the method (randomized holdout of flagged customers), the counterfactual (what the holdout group gets), the confidence level and why.
+**Method: randomized holdout.** Each week, among the customers the model flags as the riskiest 10%, we randomly pick 10% as a holdout group. That proves whether the AI model plus the offer works on the risky customers we are targeting.
+
+**Counterfactual:** the holdout group gets what NorthStar does today: the same generic 20% discount sent to customers picked by a simple rule (no purchase in the last 60 days). The rest get the AI-picked, personalized offer. After 90 days (the time it takes to know if a customer left) we compare how many left in each group. The difference is what the AI added over today's process.
+
+**Confidence: Low.** We have not run this test yet. The platform only ran on our internal 10,000-customer sample, not in production. The model's accuracy was measured, but how often the offer actually keeps a customer has never been measured, and the whole target depends on that number.
 
 ### Investment Recommendation
 | System | Recommendation | Rationale |
 |--------|----------------|-----------|
-| Churn Prediction | ✍️ Expand / Hold / Redesign / Decommission | ✍️ |
-| Offer Generation | ✍️ | ✍️ |
+| Churn Prediction | Hold | Cheap (~$400/month) and worth about $5M a year if offers hit 12%, even though it won't reach 14%. Keep it running and start the holdout test before adding money. |
+| Offer Generation | Redesign | Only about 56% of what the offers say is backed by our policy documents, and we found wrong tier benefits. Improve how it finds and uses the policy before sending to customers. Worth it: ~$42K/year in AI cost vs about $2.5M/year if redemption goes from 6% to 12%. |
 
 ### Open Questions
-✍️ SANTI
+1. How often does a personalized offer actually keep a customer? Never measured; the randomized holdout answers it after 90 days.
+2. Do AI offers beat the 6% redemption of the generic discount? Same holdout, comparing redemption.
+3. How many offers contain a wrong benefit or price? Needs a weekly human review of a sample of offers.
 
 ## 4. Value Methodology Note
 
