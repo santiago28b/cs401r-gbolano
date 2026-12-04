@@ -6,8 +6,7 @@ Model numbers come from my own Lab 4 champion (registry v7, `docs/lab4-model-pac
 
 ## 1. Metric Pyramid
 
-✍️ SANTI: for every row fill **Owner** (named role), **Frequency**, **Decision** ("if X crosses Y, then Z").
-Owners: Maya Chen (CDO), David Park (VP Marketing), Priya Nair (VP Customer Experience), Robert Hess (CFO), Sarah Okafor (Chief Privacy Officer), James Wu (VP Technology).
+Owners are named roles from the NorthStar stakeholder table. Each decision is a threshold and the action taken when it is crossed.
 
 ### 1a. Churn prediction
 
@@ -36,22 +35,22 @@ Rule used: a link is Validated only if both metrics are measured on the same cus
 
 | Layer | Metric | Calculation | Owner | Frequency | Decision it informs |
 |---|---|---|---|---|---|
-| Model / System | Faithfulness (RAGAS) | share of offer claims supported by the retrieved policy chunks, Bedrock judge (Lab 3: 0.562) | | | |
-| Model / System | End-to-end latency p95 | time from request to generated offer, vs the case's 2 s real-time limit | | | |
-| Model Output | Policy-error rate | share of a weekly sample of offers with a wrong tier benefit or price threshold (human review) | | | |
-| Model Output | Cost per offer | Bedrock tokens x rate per offer (model in Section 2: ~$0.0039) | | | |
-| User Experience | Offer redemption rate | redeemed / sent (case baseline 6%, target 12%) | | | |
-| User Experience | Offer open/click-through rate | opened or clicked / delivered | | | |
-| Business Outcome | Incremental revenue per offer sent | (revenue of treated - revenue of generic-offer control) / offers sent, over 90 days | | | |
-| Business Outcome | Discount margin given away | discount $ on redeemed offers / revenue of redeemed orders (case goal: no deep discounts for high-LTV customers) | | | |
+| Model / System | Faithfulness (RAGAS) | share of offer claims supported by the retrieved policy chunks, Bedrock judge (Lab 3: 0.562) | James Wu (VP of Technology) | weekly, on a fixed test set | If a new prompt or version scores under 0.8, don't release it and keep the old one. If the live version falls under 0.8, fall back to the generic offer until it is fixed. |
+| Model / System | End-to-end latency p95 | time from request to generated offer, vs the case's 2 s real-time limit | James Wu (VP of Technology) | daily | If p95 goes over 2 s, check whether something is wrong (like a traffic spike) and add more servers. We don't switch to the generic offer just because it is slow. |
+| Model Output | Policy-error rate | share of a weekly sample of offers with a wrong tier benefit or price threshold (human review) | David Park (VP of Marketing) | weekly, sample of 200 offers | If more than 1% of sampled offers have a wrong benefit or price, stop sending AI offers until it is fixed, because it may be an AI error and not just the policy docs. |
+| Model Output | Cost per offer | Bedrock tokens x rate per offer (model in Section 2: ~$0.0039) | Robert Hess (CFO) | monthly | If cost per offer goes over $0.01, switch to a cheaper model. |
+| User Experience | Offer redemption rate | redeemed / sent (case baseline 6%, target 12%) | David Park (VP of Marketing) | weekly | If redemption is under 6% (no better than the generic offer), go back to the generic offer and redesign. |
+| User Experience | Offer open/click-through rate | opened or clicked / delivered | David Park (VP of Marketing) | weekly | If it is lower than the generic offer's open rate, marketing tests new subject lines. |
+| Business Outcome | Incremental revenue per offer sent | (revenue of treated - revenue of generic-offer control) / offers sent, over 90 days | Robert Hess (CFO) | monthly, once each cohort reaches 90 days | If it is $0 or less, stop AI offers and review the budget with the CFO, because it is not earning its cost. |
+| Business Outcome | Discount margin given away | discount $ on redeemed offers / revenue of redeemed orders (case goal: no deep discounts for high-LTV customers) | Robert Hess (CFO) | monthly | If it goes above 20% (deeper than the old generic discount), cap discounts, especially for high-value customers. |
 
 **Causal links (offer generation)**
 
 | Link | Label | Why / validating experiment |
 |---|---|---|
-| Faithfulness -> policy-error rate | ✍️ | ✍️ |
-| Policy-error rate -> redemption rate | ✍️ | ✍️ |
-| Redemption rate -> incremental revenue per offer | ✍️ | ✍️ |
+| Faithfulness -> policy-error rate | Assumed | The judge score and the policy errors were never measured on the same offers by a pipeline. In Lab 3 the judge gave 0.88 to an offer that tied a 60-day window to the wrong categories, so a high score does not prove the offer is correct. **Experiment:** score the same weekly sample of 200 offers with the AI judge and with a human reviewer, and check how well the two agree. |
+| Policy-error rate -> redemption rate | Assumed | No AI offer has been sent to a real customer. **Experiment:** A/B test: randomly send flagged customers either the AI offer or the generic offer and compare redemption. |
+| Redemption rate -> incremental revenue per offer | Assumed | Redeeming an offer does not prove extra revenue; some customers would have bought anyway. **Experiment:** the same A/B test, comparing revenue per customer between the two groups after 90 days. |
 
 ## 2. Unit Economics
 
